@@ -14,6 +14,8 @@ Consulta los [apuntes y materiales del módulo SAD](https://www.apuntesinformati
   - [Enunciado](ud02/enunciado.md).
   - [Rúbrica de autoevaluación](ud02/rubrica.md).
   - [Guiones de ejemplo](ud02/ejemplos/README.md).
+  - Laboratorios inocuos de observación de comportamientos y detección con
+    ClamAV y una regla local, sin descargar malware.
 
 El repositorio incluye un devcontainer SAD para Codespaces. Consulta el
 enunciado de cada práctica para ver si es necesario usarlo. Los archivos
@@ -27,3 +29,11 @@ Este repositorio contiene los materiales del docente, no tus entregas.
 Para preparar tu repositorio, sigue la
 [práctica 0-B](https://www.apuntesinformaticafp.com/actividades/preparacion/repositorio-practicas.html).
 Después, consulta las instrucciones de cada actividad.
+
+## Comprobaciones del material docente
+
+`PYTHONDONTWRITEBYTECODE=1 python3 -m unittest discover -s tests -v` prueba los
+guiones nuevos sobre copias temporales con datos sintéticos. La prueba de
+integración real del detector requiere `clamscan` (incluido en Codespaces);
+sin él se indica como omitida, no como verificada. No ejecuta entregas ni
+analiza archivos del equipo. Son pruebas del material docente, no otra entrega.

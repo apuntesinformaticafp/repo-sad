@@ -26,6 +26,12 @@ comprueba ss iproute2
 comprueba sha256sum coreutils
 comprueba sed sed
 comprueba grep grep
+comprueba clamscan clamav
+if command -v dpkg-query >/dev/null 2>&1 && command -v apt-cache >/dev/null 2>&1; then
+    echo "OK      consultas de paquetes Ubuntu (dpkg-query y apt-cache)"
+else
+    echo "INFO    usa el gestor equivalente de tu distribución o Codespaces para verificar paquetes"
+fi
 
 echo
 if [ "$falta" -eq 0 ]; then

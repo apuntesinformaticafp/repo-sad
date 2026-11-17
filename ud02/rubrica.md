@@ -1,42 +1,54 @@
 # Rúbrica de la práctica 2 de SAD
 
-Utiliza esta rúbrica para revisar `practica.md` antes de presentarla. Se valora
-la aplicación razonada a AulaFP y la interpretación de las pruebas, no la
-extensión del texto, el número de comandos ni la coincidencia literal con una
-solución.
+**Total: 10 puntos.** Utiliza el [enunciado](enunciado.md) y esta rúbrica para
+revisar `practica.md`. Se valora aplicar, comprobar e interpretar, no la extensión,
+el número de comandos ni la coincidencia literal con una solución.
 
-| Criterio | Logrado | Parcialmente logrado | Pendiente de revisión |
-|---|---|---|---|
-| Protección criptográfica y gestión de claves | Distingues cifrado, hash y firma; interpretas las comparaciones y verificaciones, incluida la copia alterada; propones custodia, acceso y respuesta ante pérdida o compromiso de claves. | Las operaciones principales son correctas, pero falta interpretar algún resultado, explicar sus límites o concretar la gestión de claves. | Se confunden las funciones de cifrado, hash y firma, no se interpretan los resultados o se propone reutilizar/exponer claves de prueba. |
-| Certificados y comunicaciones seguras | Interpretas los resultados TLS de nombre y confianza; eliges protocolos coherentes con cada servicio y explicas qué metadatos siguen visibles. | La elección de protocolos o la interpretación TLS es en general correcta, pero omite alguna validación, límite o justificación. | Se acepta un certificado sin validar su identidad/confianza, se confunden protocolos o se afirma que TLS oculta todo el tráfico. |
-| Amenazas lógicas, software y servicios | Identificas amenazas y superficie de exposición a partir de los datos confirmados de AulaFP; interpretas las escuchas del laboratorio sin equipararlas a acceso desde Internet; propones controles de procedencia y actualizaciones verificables. | Las amenazas y medidas son razonables, pero falta distinguir hechos de hipótesis, interpretar alguna escucha o concretar la verificación de software y actualizaciones. | Se atribuyen vulnerabilidades no confirmadas al caso, se considera que un hash aislado demuestra procedencia, se infiere acceso desde Internet sin evidencia o se proponen cambios sin prueba. |
-| Amenazas y análisis controlado | Relacionas los hechos con fases cuando corresponde, propones medidas con alcance y límites, y describes un análisis defensivo sin ejecutar muestras ni prometer aislamiento absoluto. | El análisis identifica fases y medidas, pero omite límites, alguna condición de seguridad o qué conclusiones no se pueden generalizar. | Se presenta la información pública como prueba de ataque, se propone ejecutar malware en el Codespace o se describen medidas sin relación con el escenario. |
-| Detección y respuesta | Contrastas hipótesis antes de clasificar la alerta, sitúas NIDS/HIDS con sus límites y distingues detección, investigación, contención y eliminación de la causa. | La interpretación es razonable, pero faltan datos a contrastar, límites de los detectores o alguna fase de respuesta. | Se da por confirmado un ataque o un falso positivo sin evidencia, se confunde detectar con eliminar o se propone borrar/bloquear sin valorar el impacto. |
-| Copias y recuperación | Verificas la restauración en un destino vacío y relacionas contenido, hashes y permisos; propones una política que considera 3-2-1, declara hipótesis y comprueba la recuperación del servicio. | La copia se restaura, pero faltan verificaciones, aplicación de 3-2-1, protección/ubicación de copias o pasos para recuperar el servicio. | Se considera que tener una copia garantiza la recuperación, se sobrescriben originales o no se comprueba el resultado restaurado. |
-| Integración y coherencia con UD1 | Vinculas dos riesgos priorizados en UD1 con controles pertinentes de UD2, una forma de comprobarlos y el riesgo residual; separas hechos, hipótesis y aspectos por comprobar. | La relación con UD1 es reconocible, pero algún control, comprobación, límite o supuesto no queda justificado. | Las propuestas no se conectan con los riesgos de AulaFP o presentan hipótesis como hechos confirmados. |
+| Criterio                                 | Máximo | Qué se espera                                                                                                                                                                                                                                                                                  |
+| ---------------------------------------- | -----: | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Cifrado de la información                |      2 | Cifras y recuperas el documento ficticio, comparas el resultado y justificas la protección en reposo y transmisión y la gestión de claves. No confundes confidencialidad con integridad.                                                                                                       |
+| Firmas, certificados y confianza         |      2 | Firmas y verificas original y copia alterada; compruebas TLS local con nombre correcto, otro nombre y sin confianza explícita. Interpretas cada resultado y los límites de las claves y certificados de laboratorio.                                                                           |
+| Verificación de software y actualización |    1,6 | Realizas y explicas las comprobaciones de versión, procedencia configurada, integridad disponible y actualización del sistema. Distingues qué valida el gestor al descargar de lo que muestran los comandos; registras fecha, errores y pendientes sin declarar seguridad por un hash aislado. |
+| Análisis controlado de amenazas          |    1,6 | Ejecutas las dos simulaciones inocuas, comparas los efectos y los relacionas con amenazas, propiedades y contramedidas. Explicas los límites sin presentar la copia local como exfiltración ni la alteración como ransomware real; no ejecutas muestras desconocidas.                          |
+| Implantación de detección y aislamiento  |    1,6 | Configuras ClamAV con la firma local, compruebas control, marcador y variante, amplías la regla y verificas el cambio. Retiras el marcador de entrada a cuarentena y compruebas conservación y reanálisis. Distingues detección, error, aislamiento y desinfección.                            |
+| Inventario y control de servicios        |    1,2 | Interpretas direcciones de escucha, puertos y procesos y justificas mantener, revisar o quitar según la función. No equiparas escuchar con ser accesible desde Internet ni cambias servicios del anfitrión.                                                                                    |
 
-## Cómo se interpreta la rúbrica
+## Niveles de referencia
 
-Los criterios describen dimensiones de **una única evidencia integradora**. Los
-comandos, tablas y análisis no reciben calificaciones independientes ni se
-duplican como notas separadas. Un resultado técnico distinto del esperado no
-impide demostrar aprendizaje si está documentado e interpretado correctamente.
+- **Sin evidencia pertinente:** no se demuestra el aspecto o la explicación es incorrecta.
+- **Parcial:** hay ejecución o razonamiento válido, pero faltan comprobaciones,
+  interpretación o límites.
+- **Correcto:** se demuestra lo pedido con resultados reproducibles y explicación suficiente.
+- **Sólido:** además se conectan resultados, decisiones y límites con precisión.
 
-La asignación de pesos y puntuación de los criterios se concretará conforme a
-la programación vigente antes de la evaluación; esta rúbrica no introduce un
-reparto de puntos nuevo.
+Los niveles orientan, no son cuatro notas fijas. Se conceden los puntos de los
+aspectos acreditados dentro de cada máximo. Un error localizado no anula el resto;
+si una prueba falla, documentar y diagnosticar el fallo demuestra una parte del
+aprendizaje, pero no equivale a haber implantado correctamente el control.
+
+## Una evidencia, sin notas duplicadas
+
+Comandos, tablas, simulaciones y análisis forman **una única evidencia integradora**.
+El análisis del supuesto, los protocolos, los IDS, las copias y la relación con
+riesgos aportan contexto y coherencia: no tienen puntuación independiente ni
+sustituyen las comprobaciones prácticas de las filas anteriores. El test es formativo.
+La prueba escrita y la ponderación de la UD se aplican conforme a la programación.
+
+Esta revisión incorpora comprobaciones que antes solo se describían. Se comunicará
+antes de aplicarla: **no se exigirán retrospectivamente como requisitos de una
+entrega presentada con el enunciado anterior**. En esos casos se conserva la edición
+utilizada y se acuerda con el docente cómo completar las comprobaciones pendientes.
 
 ## Comprueba antes de entregar
 
-- `ud02/practica.md` contiene los apartados y tablas de la plantilla.
-- El laboratorio utiliza únicamente archivos ficticios y claves desechables.
-- No has añadido al repositorio los archivos de `ud02/lab/`, claves privadas,
-  certificados de prueba ni firmas.
-- Distingues hechos conocidos, hipótesis y cuestiones por comprobar sobre AulaFP.
-- Has relacionado dos riesgos de tu práctica 1 con controles de esta UD.
-- No has modificado `enunciado.md` ni `rubrica.md`.
-- Has publicado la etiqueta `practica-sad-02-v1` en tu repositorio privado; para
-  una segunda o tercera presentación, usa `practica-sad-02-v2` o
-  `practica-sad-02-v3`, sin mover ni borrar las anteriores.
-- El historial Git identifica la versión presentada; no se puntúa por el número
-  de commits.
+- `ud02/practica.md` incluye resultados, comandos e interpretación, no solo propuestas.
+- El laboratorio utiliza archivos ficticios, claves desechables y marcadores inertes.
+- Has distinguido códigos 0, 1 y 2, probado la variante y comprobado la cuarentena.
+- No publicas `ud02/lab/`, claves privadas, certificados, firmas ni otros artefactos.
+- Distingues hechos, hipótesis y aspectos por comprobar sobre AulaFP.
+- No has modificado el enunciado, la rúbrica ni los guiones docentes.
+- Publicas `practica-sad-02-v1`, o la segunda/tercera versión, sin mover ni borrar anteriores.
+- El historial identifica la versión presentada; no puntúa por el número de commits.
+
+Las comprobaciones automáticas informan, sin conceder puntos por cumplimentación.
+La valoración del contenido y la nota definitiva las reviso yo.
