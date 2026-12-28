@@ -16,6 +16,10 @@ Consulta los [apuntes y materiales del módulo SAD](https://www.apuntesinformati
   - [Guiones de ejemplo](ud02/ejemplos/README.md).
   - Laboratorios inocuos de observación de comportamientos y detección con
     ClamAV y una regla local, sin descargar malware.
+- **ud03/**: acceso remoto seguro a AulaFP.
+  - [Enunciado](ud03/enunciado.md).
+  - [Rúbrica de autoevaluación](ud03/rubrica.md).
+  - [Laboratorio guiado en máquinas virtuales privadas](ud03/ejemplos/README.md).
 
 El repositorio incluye un devcontainer SAD para Codespaces. Consulta el
 enunciado de cada práctica para ver si es necesario usarlo. Los archivos
