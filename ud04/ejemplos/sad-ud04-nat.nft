@@ -1,0 +1,10 @@
+#!/usr/sbin/nft -f
+
+# Tabla aparte: cargar solo para la prueba HTTP de interceptación.
+# Sustituir WAN_IF y comprobar la red/destino ficticios antes de aplicar.
+table ip sad_ud04_nat {
+    chain prerouting {
+        type nat hook prerouting priority dstnat; policy accept;
+        iifname "WAN_IF" ip saddr 192.168.56.10 ip daddr 192.168.57.20 tcp dport 80 counter redirect to :3130
+    }
+}

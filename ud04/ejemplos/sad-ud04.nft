@@ -1,0 +1,27 @@
+#!/usr/sbin/nft -f
+
+table inet sad_ud04 {
+    chain input {
+        type filter hook input priority filter; policy drop;
+        iifname "lo" accept
+        ct state established,related accept
+        meta l4proto { icmp, ipv6-icmp } accept
+
+        # Sustituir WAN_IF por la interfaz privada de A/B.
+        iifname "WAN_IF" ip saddr 192.168.56.10 tcp dport { 3128, 3130, 8081 } counter accept
+        iifname "WAN_IF" ip saddr 192.168.56.12 tcp dport { 3128, 3130, 8081 } counter accept
+
+        limit rate 5/second log prefix "SAD-UD04 input denied " flags all counter drop
+    }
+
+    chain forward {
+        type filter hook forward priority filter; policy drop;
+        ct state established,related accept
+
+        # A -> C directo queda denegado. El proxy de B inicia su propia
+        # conexión hacia C; no necesita abrir este flujo de tránsito.
+        iifname "WAN_IF" oifname "LAN_IF" ip saddr 192.168.56.0/24 ip daddr 192.168.57.20 tcp dport { 80, 8080 } counter drop
+
+        limit rate 5/second log prefix "SAD-UD04 forward denied " flags all counter drop
+    }
+}

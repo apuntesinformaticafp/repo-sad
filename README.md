@@ -20,6 +20,10 @@ Consulta los [apuntes y materiales del módulo SAD](https://www.apuntesinformati
   - [Enunciado](ud03/enunciado.md).
   - [Rúbrica de autoevaluación](ud03/rubrica.md).
   - [Laboratorio guiado en máquinas virtuales privadas](ud03/ejemplos/README.md).
+- **ud04/**: control de perímetro y publicación para AulaFP.
+  - [Enunciado](ud04/enunciado.md).
+  - [Rúbrica](ud04/rubrica.md) — propuesta de reparto pendiente de confirmación docente.
+  - [Laboratorio guiado](ud04/ejemplos/README.md).
 
 El repositorio incluye un devcontainer SAD para Codespaces. Consulta el
 enunciado de cada práctica para ver si es necesario usarlo. Los archivos
