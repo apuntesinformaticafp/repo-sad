@@ -37,29 +37,38 @@ un enlace HTTP.
 1. **Política y zonas.** Dibuja exterior, DMZ, pasarela y red interna. Sitúa web,
    correo, ficheros, proxy directo y proxy inverso. Documenta una matriz de
    flujos con origen, destino, servicio, decisión y motivo. Distingue reglas
-   para el propio cortafuegos de reglas para tráfico en tránsito. Compara una
-   alternativa software y otra hardware con documentación técnica identificada;
+   para el propio cortafuegos de reglas para tráfico en tránsito. Explica qué
+   decide cada control a partir de direcciones, puertos, estado o datos HTTP.
+   Compara una alternativa software y otra hardware con documentación técnica identificada;
    separa prestaciones publicadas de resultados medidos y justifica cuál
    probarías para este caso.
 2. **Cortafuegos.** Conserva la política y los fragmentos de configuración
    relevantes. Comprueba al menos un flujo permitido y uno denegado desde
    clientes distintos o condiciones distintas. Relaciona la observación con la
-   regla y sus contadores o registros; diagnostica una incidencia preparada y
-   documenta su corrección sin abrir más acceso del necesario.
+   regla y sus contadores. Diagnostica la **incidencia de cortafuegos** del
+   apartado 2 del laboratorio o una equivalente. Interpreta un evento de
+   denegación propio o de la muestra docente, indicando su procedencia.
+   Corrige la regla y repite ambos controles sin ampliar otros permisos.
 3. **Proxy directo.** Comprueba acceso explícito a un origen HTTP ficticio,
    autenticación válida e inválida, una restricción de destino y dos peticiones
-   cacheables. Interpreta el registro de Squid: la rapidez por sí sola no
+   cacheables. Contrasta un cliente permitido y otro denegado en modo explícito.
+   Resuelve la **incidencia de acceso al proxy** del apartado 3 o una equivalente:
+   documenta síntoma, evidencia, cambio y nueva prueba sin tocar el cortafuegos.
+   Interpreta el registro de Squid: la rapidez por sí sola no
    demuestra un acierto de caché.
 4. **Proxy transparente.** Comprueba la interceptación de HTTP en la red aislada
-   y una restricción por cliente. Explica por qué el modo intercept no puede
+   y una restricción por cliente. Identifica qué componente decide cada caso
+   con los contadores de redirección, filtrado y el registro del proxy.
+   Explica por qué el modo intercept no puede
    pedir al navegador autenticación de proxy. No interceptes TLS ni instales
    autoridades certificadoras.
 5. **Proxy inverso y documentación.** Publica el origen ficticio mediante nginx.
    Comprueba respuesta, caída del origen (502), recuperación y que el cliente
    no alcance directamente el puerto interno. Explica dónde termina cada
    conexión y qué protección faltaría en una publicación real.
-6. **Observación gráfica.** Prepara una gráfica sencilla a partir de registros
-   ficticios o de tus pruebas. Separa por fuente: Squid (`access.log`, resultado
+6. **Observación gráfica.** Prepara una gráfica de actividad del proxy con
+   registros de tus pruebas. Puedes añadir ejemplos ficticios identificados.
+   Separa por fuente: Squid (`access.log`, resultado
    de caché y estado HTTP), nftables (reglas de denegación registradas) y nginx
    (`access.log`, por ejemplo HTTP 502). No sumes como si fueran la misma
    población las peticiones vistas por servicios distintos. Indica fuente,
@@ -96,6 +105,9 @@ solución y de una variante nueva de flujo o de estado del origen. Forma parte
 de la misma evidencia, no es una segunda nota. Puedes consultar documentación
 durante la preparación; se valoran la justificación, el contraste y la
 transferencia, no recordar comandos de memoria.
+Para prepararte, elige una predicción, explica cómo la contrastaste y qué
+resultado te habría hecho cambiar de opinión. Puedes usar una fila de la tabla
+de pruebas. La misma pauta sirve con y sin IA.
 
 ## Plantilla para tu archivo practica.md
 
@@ -132,9 +144,14 @@ prueba de caché e interceptación HTTP. No incluyas credenciales.]
 | ------ | -------- | -------- | -------------- | ---------------------- |
 |        |          |          |                |                        |
 
+| Incidencia      | Síntoma y causa | Registro o contador | Cambio mínimo | Repetición y límites |
+| --------------- | --------------- | ------------------- | ------------- | -------------------- |
+| Cortafuegos     |                 |                     |               |                      |
+| Acceso al proxy |                 |                     |               |                      |
+
 ## 6. Observación gráfica
 
-[Gráficas separadas por fuente (Squid, nftables y/o nginx), período, filtros,
+[Gráfica del proxy con datos propios; otras fuentes por separado. Período, filtros,
 cantidad de registros, categorías y límites de interpretación. No combines
 conteos de fuentes distintas sin explicar el universo y evitar duplicados.]
 
