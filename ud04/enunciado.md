@@ -91,6 +91,12 @@ seguimiento, el historial Git, la extensión y el uso de herramientas o agentes
 no se puntúan. Si consultas un agente, no incluyas sus conversaciones en la
 entrega; contrasta cualquier sugerencia con la documentación o una prueba.
 
+La actividad incluye una breve explicación individual de una decisión de tu
+solución y de una variante nueva de flujo o de estado del origen. Forma parte
+de la misma evidencia, no es una segunda nota. Puedes consultar documentación
+durante la preparación; se valoran la justificación, el contraste y la
+transferencia, no recordar comandos de memoria.
+
 ## Plantilla para tu archivo practica.md
 
 Copia este esquema en `ud04/practica.md`, añade filas si las necesitas y
